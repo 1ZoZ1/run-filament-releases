@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 file="RunFilament-macOS-$1.zip"
-curl -fsSL --retry 2 "https://github.com/1ZoZ1/run-filament-releases/releases/download/v0.4.0/$file" -o "$file"
+curl -fsSL --retry 2 "https://github.com/1ZoZ1/run-filament-releases/releases/download/v0.5.0/$file" -o "$file"
 grep -F "  $file" checksums.txt | shasum -a 256 -c -
 ditto -xk "$file" .
 app="Run Filament.app/Contents"
@@ -25,6 +25,8 @@ return res.json()
 assert.equal((await run('state')).hosted.phase,'Disconnected')
 for(const p of ['/start.js','/start.css','/hub.js'])assert.equal((await fetch(url+p)).status,200)
 const {spaces}=await run('spaces',{agent:'codex',blank:true,paths:[]})
+assert((await run('state')).agents.some(a=>a.id==='gemini'))
+assert((await (await fetch(url+'/start.js')).text()).includes('Which AI accounts do you have?'))
 await run('hosted',{action:'local',project:spaces[0].id})
 const proof=await run('hosted',{action:'test'})
 assert((await run('state')).tasks.some(t=>t.id===proof.task&&t.state==='pending'))
