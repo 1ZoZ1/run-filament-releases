@@ -1,2 +1,2 @@
-2134399de9dce9e12891b6c8bcff26d1a72c77bb554feb06a30ca89468362752  RunFilament-macOS-arm64.zip
-c3427202ee0e10382862db5a1ee37f0d4557edf6e70b2eb7a9271e14e5a3d567  RunFilament-macOS-x64.zip
+7ea894fb597da3d3f97b329cc170e8827c3fe5744d1ffbef4d60d38212f06305  RunFilament-macOS-arm64.zip
+b35de5c5d1f864a4d394149e00a90716ef71419c705c1aca9806b0c258d6fab1  RunFilament-macOS-x64.zip
