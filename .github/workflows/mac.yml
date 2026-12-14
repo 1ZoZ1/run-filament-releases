@@ -1,0 +1,25 @@
+name: macOS distribution checks
+on:
+  workflow_dispatch:
+  push:
+    paths: [checksums.txt]
+permissions:
+  contents: read
+jobs:
+  desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-15
+            cpu: arm64
+          - os: macos-15-intel
+            cpu: x64
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify release and exercise local task queue
+        run: bash smoke.sh ${{ matrix.cpu }}
