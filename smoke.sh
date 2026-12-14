@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 file="RunFilament-macOS-$1.zip"
-curl -fsSL --retry 2 "https://github.com/1ZoZ1/run-filament-releases/releases/download/v0.3.3/$file" -o "$file"
+curl -fsSL --retry 2 "https://github.com/1ZoZ1/run-filament-releases/releases/download/v0.3.4/$file" -o "$file"
 grep -F "  $file" checksums.txt | shasum -a 256 -c -
 ditto -xk "$file" .
 app="Run Filament.app/Contents"
